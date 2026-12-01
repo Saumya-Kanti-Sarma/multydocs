@@ -185,6 +185,7 @@ export default function Sidebar({
   }
 
   async function handleGenerate() {
+    console.log("generating")
     if (
       !csvData?.ok ||
       !imgRef.current ||
@@ -202,10 +203,19 @@ export default function Sidebar({
     try {
       const img = imgRef.current;
       const zip = new JSZip();
+
+      const safeImg = await new Promise<HTMLImageElement>((resolve, reject) => {
+        const safe = new Image();
+        safe.crossOrigin = "anonymous";
+        safe.onload = () => resolve(safe);
+        safe.onerror = (e) => { console.log(e); reject(new Error("Failed to load certificate background.")); }
+        safe.src = img.currentSrc || img.src;
+      });
+
       const offscreen = document.createElement("canvas");
 
-      offscreen.width = img.naturalWidth;
-      offscreen.height = img.naturalHeight;
+      offscreen.width = safeImg.naturalWidth;
+      offscreen.height = safeImg.naturalHeight;
 
       const ctx = offscreen.getContext("2d");
 
@@ -219,7 +229,7 @@ export default function Sidebar({
 
       for (let i = 0; i < rowCount; i++) {
         ctx.clearRect(0, 0, offscreen.width, offscreen.height);
-        ctx.drawImage(img, 0, 0);
+        ctx.drawImage(safeImg, 0, 0);
 
         const rowValues: Record<string, string> = {};
 
@@ -479,10 +489,10 @@ export default function Sidebar({
               </p>
             ) : (
               <ul className="space-y-1">
-              {fields.map((f: _type_TextField) => (
-                <li
-                  key={f.id}
-                  onClick={() => setSelectedId(f.id)}
+                {fields.map((f: _type_TextField) => (
+                  <li
+                    key={f.id}
+                    onClick={() => setSelectedId(f.id)}
                     className={`flex cursor-pointer items-center justify-between rounded-lg border px-3 py-2 text-xs transition-colors ${f.id === selectedId
                       ? "border-blue-400 bg-blue-50 text-blue-700"
                       : "border-black/10 bg-white text-black/70 hover:bg-black/3"
@@ -656,7 +666,7 @@ export default function Sidebar({
                 {generating
                   ? `Generating… ${progress}%`
                   : `Generate ${rowCount} Certificate${rowCount !== 1 ? "s" : ""
-                } & Download ZIP`}
+                  } & Download ZIP`}
               </button>
             ) : (
               <div className="rounded-xl border border-black/10 bg-black/3 py-3 text-center text-xs text-black/40">
