@@ -112,3 +112,6 @@ Pull requests are welcome. For major changes, please open an issue first to disc
 ## License
 
 This project is open source. See the [GitHub repository](https://github.com/Saumya-Kanti-Sarma/multydocs) for details.
+
+
+## product documentation

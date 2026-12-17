@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
+import { useOnboarding } from "../context/OnboardingContext";
 import { authAPI } from "../lib/api";
 import AuthCard from "../components/AuthCard";
 import InputField from "../components/InputField";
@@ -11,6 +12,7 @@ import { MdError } from "react-icons/md";
 export default function LoginPage() {
   const navigate = useNavigate();
   const { setSession } = useAuth();
+  const { setFlow, setField } = useOnboarding();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [form, setForm] = useState({ email: "", password: "" });
@@ -22,7 +24,9 @@ export default function LoginPage() {
     try {
       const data = await authAPI.login(form);
       setSession(data.token || data.accessToken || data.sessionToken, data.user || {});
-      navigate("/", { replace: true });
+      setFlow("login");
+      setField("email", form.email);
+      navigate("/verify-account", { replace: true });
     } catch (err) {
       setError(err.message || "Login failed. Please try again.");
     } finally {

@@ -1,10 +1,15 @@
 import { Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { useAuth } from "./context/AuthContext";
-import AuthLayout from "./components/AuthLayout";
+import HomePage from "./pages/HomePage";
 import LoginPage from "./pages/LoginPage";
 import RegisterPage from "./pages/RegisterPage";
 import ForgotPasswordPage from "./pages/ForgotPasswordPage";
 import DeleteAccountPage from "./pages/DeleteAccountPage";
+import SignupPage from "./pages/SignupPage";
+import VerifyAccountPage from "./pages/VerifyAccountPage";
+import MoreDetailsPage from "./pages/MoreDetailsPage";
+import CompletePage from "./pages/CompletePage";
+import RedirectingPage from "./pages/RedirectingPage";
 
 function RequireAuth({ children }) {
   const { isAuthenticated } = useAuth();
@@ -13,7 +18,7 @@ function RequireAuth({ children }) {
 
 function RequireGuest({ children }) {
   const { isAuthenticated } = useAuth();
-  return isAuthenticated ? <Navigate to="/" replace /> : children;
+  return isAuthenticated ? <Navigate to="/complete" replace /> : children;
 }
 
 export default function App() {
@@ -21,6 +26,9 @@ export default function App() {
 
   return (
     <Routes>
+      {/* Public landing: sign-up or log in */}
+      <Route path="/" element={<HomePage />} />
+
       {/* Public auth routes */}
       <Route
         path="/login"
@@ -30,46 +38,45 @@ export default function App() {
           </RequireGuest>
         }
       />
+      <Route path="/register" element={<Navigate to="/signup" replace />} />
       <Route
-        path="/register"
+        path="/signup"
         element={
           <RequireGuest>
-            <AuthLayout>
-              <RegisterPage />
-            </AuthLayout>
+            <SignupPage />
           </RequireGuest>
         }
       />
       <Route
-        path="/forgot-password"
+        path="/verify-account"
         element={
           <RequireGuest>
-            <AuthLayout>
-              <ForgotPasswordPage />
-            </AuthLayout>
+            <VerifyAccountPage />
           </RequireGuest>
         }
       />
+      <Route
+        path="/more-details"
+        element={
+          <RequireGuest>
+            <MoreDetailsPage />
+          </RequireGuest>
+        }
+      />
+      <Route path="/forgot-password" element={<ForgotPasswordPage />} />
       <Route
         path="/delete-account"
         element={
           <RequireAuth>
-            <AuthLayout>
-              <DeleteAccountPage />
-            </AuthLayout>
+            <DeleteAccountPage />
           </RequireAuth>
         }
       />
-      {/* Post-login redirect (placeholder dashboard) */}
-      <Route
-        path="/"
-        element={
-          <RequireAuth>
-            <Navigate to="/" replace />
-          </RequireAuth>
-        }
-      />
-      <Route path="*" element={<Navigate to="/login" replace />} />
+      {/* Onboarding completion */}
+      <Route path="/complete" element={<CompletePage />} />
+      <Route path="/redirecting" element={<RedirectingPage />} />
+
+      <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );
 }
