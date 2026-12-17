@@ -22,7 +22,6 @@ function RequireGuest({ children }) {
 }
 
 export default function App() {
-  const location = useLocation();
 
   return (
     <Routes>

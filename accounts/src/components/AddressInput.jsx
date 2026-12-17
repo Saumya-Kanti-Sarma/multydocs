@@ -6,7 +6,6 @@ import {
 } from "country-state-city";
 
 export default function AddressInput({
-  value,
   onChange,
   disabled = false,
   className = "",
@@ -71,8 +70,6 @@ export default function AddressInput({
     [cities, query.city]
   );
 
-  const isComplete = Boolean(selected.country && selected.state && selected.city);
-
   const renderField = useCallback((key, label) => {
     const isOpen = open[key];
     const options =
@@ -88,10 +85,10 @@ export default function AddressInput({
       (key === "city" && !selected.state);
 
     return (
-      <div key={key} className="mb-2">
+      <div key={key} className="mb-4">
         <label
           htmlFor={`address-${key}`}
-          className="block mb-1.5 text-sm font-semibold text-(--text) tracking-tight"
+          className="block mb-2 text-sm font-medium text-(--text) tracking-tight"
         >
           {label}
         </label>
@@ -162,9 +159,6 @@ export default function AddressInput({
             </div>
           )}
         </div>
-        {curSelected && !prevDisabled && (
-          <p className="mt-1 text-xs text-(--text-gray)">Selected: {curSelected.name}</p>
-        )}
       </div>
     );
   }, [
@@ -182,7 +176,7 @@ export default function AddressInput({
 
   return (
     <div className={["space-y-4", className].filter(Boolean).join(" ")}>
-      <div className="grid md:grid-cols-3 gap-4">
+      <div className="flex flex-col gap-3">
         {renderField("country", "Country")}
         {renderField("state", "State")}
         {renderField("city", "City")}
@@ -193,11 +187,6 @@ export default function AddressInput({
           <span aria-hidden="true">!</span> {error}
         </p>
       )}
-      <p className="text-xs text-(--text-gray)">
-        Stored as:{" "}
-        <span className="font-mono text-(--brand-orange)">{value || ""}</span>{" "}
-        {isComplete ? "· valid combination" : "· incomplete"}
-      </p>
     </div>
   );
 }

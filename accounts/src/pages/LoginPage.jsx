@@ -6,7 +6,6 @@ import { authAPI } from "../lib/api";
 import AuthCard from "../components/AuthCard";
 import InputField from "../components/InputField";
 import PrimaryButton from "../components/PrimaryButton";
-import GoogleButton from "../components/GoogleButton";
 import { MdError } from "react-icons/md";
 
 export default function LoginPage() {
@@ -29,20 +28,6 @@ export default function LoginPage() {
       navigate("/verify-account", { replace: true });
     } catch (err) {
       setError(err.message || "Login failed. Please try again.");
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const handleGoogle = async () => {
-    setError("");
-    setLoading(true);
-    try {
-      const data = await authAPI.google({ provider: "google" });
-      setSession(data.token || data.accessToken, data.user || {});
-      navigate("/", { replace: true });
-    } catch (err) {
-      setError(err.message || "Google sign-in failed.");
     } finally {
       setLoading(false);
     }
@@ -106,16 +91,6 @@ export default function LoginPage() {
             <PrimaryButton type="submit" loading={loading} disabled={loading} className="w-full">
               Sign in
             </PrimaryButton>
-            <br />
-            <p className="mt-8 text-center text-sm text-(--text-gray)">
-              Or continue with
-            </p>
-            <br />
-            <GoogleButton
-              onClick={handleGoogle}
-              loading={loading}
-              disabled={loading}
-              className="w-full" />
 
             <p className="mt-6 text-center text-sm text-(--text-gray)">
               Don&apos;t have an account?{" "}

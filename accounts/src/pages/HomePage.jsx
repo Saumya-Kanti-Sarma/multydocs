@@ -2,7 +2,7 @@ import { useNavigate } from "react-router-dom";
 import { MdMail, MdLock } from "react-icons/md";
 import PrimaryButton from "../components/PrimaryButton";
 
-const LINK_TO_LOGO = "https://multydocs.in";
+
 
 export default function HomePage() {
   const navigate = useNavigate();
@@ -11,7 +11,7 @@ export default function HomePage() {
     <section className="flex min-h-screen flex-col items-center justify-center bg-white px-6">
       <div className="w-full max-w-md space-y-10 fade-in">
         <div className="flex flex-col items-center gap-4">
-          <a href={LINK_TO_LOGO} target="_blank" rel="noopener noreferrer">
+          <a href={"https://multydocs.in"} target="_blank" rel="noopener noreferrer">
             <img
               src="/logo.svg"
               alt="MultyDocs"
@@ -23,9 +23,6 @@ export default function HomePage() {
           <h2 className="text-3xl md:text-4xl font-black text-(--text) tracking-tight text-center">
             MultyDocs
           </h2>
-          <p className="text-sm md:text-base text-(--text-gray) text-center">
-            Create, share and collaborate on your documents.
-          </p>
         </div>
 
         <div className="space-y-6">
